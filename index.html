@@ -93,16 +93,16 @@
     <section id="abstract" class="section wrap" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
       <p class="lead">
-        Joint salient and camouflaged object detection (JSCOD) aims to identify objects with distinct visual attributes using a unified model. However, existing methods typically rely on extensive annotations and require a predefined task during inference to activate task-specific predictions. In this paper, we propose Mask-Attribute Decoupling (MAD), a training-free framework to decouple the JSCOD task into task-agnostic foreground segmentation and context-guided attribute recognition.
-        First, we propose Dual-Evidence Mask Selection (DEMS), which collects diverse mask candidates from multi-modal foundation models with multiple prompts, and then selects the optimal foreground mask based on complementary evidence. A multi-cue scoring module is designed to evaluate mask quality based on comprehensive scoring, while a reliability-guided re-ranking module is proposed to evaluate mask reliability based on external statistical priors.
-        Second, we propose Relation-Grounded Attribute Assignment (RGAA), which constructs a reference bank to capture relation between object and context, and then assigns attributes to each foreground instance through reference matching.
+        Joint <strong class="sal">salient</strong> and <strong class="cam">camouflaged</strong> object detection (JSCOD) aims to identify objects with distinct visual attributes using a unified model. However, existing methods typically rely on extensive annotations and require a predefined task during inference to activate task-specific predictions. In this paper, we propose <strong>Mask-Attribute Decoupling (MAD)</strong>, a training-free framework to decouple the JSCOD task into task-agnostic foreground segmentation and context-guided attribute recognition.
+        First, we propose <strong>Dual-Evidence Mask Selection (DEMS)</strong>, which collects diverse mask candidates from multi-modal foundation models with multiple prompts, and then selects the optimal foreground mask based on complementary evidence. A multi-cue scoring module is designed to evaluate mask quality based on comprehensive scoring, while a reliability-guided re-ranking module is proposed to evaluate mask reliability based on external statistical priors.
+        Second, we propose <strong>Relation-Grounded Attribute Assignment (RGAA)</strong>, which constructs a reference bank to capture relation between object and context, and then assigns attributes to each foreground instance through reference matching.
         Extensive experiments demonstrate that the proposed training-free method effectively detects salient and camouflaged objects without a predefined task, achieving competitive performance compared to training-based methods.
       </p>
     </section>
 
     <section id="method" class="section wrap" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2>
-      <p class="lead"><strong>Mask-Attribute Decoupling (MAD)</strong> decouples foreground mask selection and attribute assignment for JSCOD. Given an input image, MAD assigns each pixel a salient, camouflaged, or background label. MAD uses a pretrained multimodal large language model (MLLM), SAM 3, and DINOv2.</p>
+      <p class="lead"><strong>Mask-Attribute Decoupling (MAD)</strong> decouples foreground mask selection and attribute assignment for JSCOD. Given an input image, MAD assigns each pixel a <strong class="sal">salient</strong>, <strong class="cam">camouflaged</strong>, or background label. MAD uses a pretrained multimodal large language model (MLLM), SAM 3, and DINOv2.</p>
       <div class="switch" role="group" aria-label="Method diagram">
         <button aria-pressed="true" data-figure="2">Framework overview</button>
         <button aria-pressed="false" data-figure="1">Task comparison</button>
@@ -135,7 +135,7 @@
       </div>
       <div class="results-body">
         <div id="segmentation">
-          <p>Quantitative comparison with training-free methods on the USC12K test set. The upper part reports foreground IoU for salient and camouflaged objects combined, while the lower part reports camouflaged-object IoU. In our evaluation, RAG-SEG uses USC12K training references.</p>
+          <p>Quantitative comparison with training-free methods on the USC12K test set. The upper part reports <strong>foreground IoU</strong> for salient and camouflaged objects combined, while the lower part reports <strong>camouflaged-object IoU</strong>. In our evaluation, RAG-SEG uses USC12K training references.</p>
           <table>
             <caption class="sr-only">Training-free segmentation on USC12K, IoU in percent</caption>
             <thead><tr><th>Method</th><th>Overall (%)&nbsp;&uarr;</th><th>Coexistence scenes (%)&nbsp;&uarr;</th></tr></thead>
@@ -155,7 +155,7 @@
           </table>
         </div>
         <div id="direct" hidden>
-          <p>For the direct baseline, each MLLM predicts object descriptions and attributes. SAM 3 generates masks from the text prompts and the masks are combined according to their confidence scores.</p>
+          <p>For the <strong>direct baseline</strong>, each MLLM predicts object descriptions and attributes. SAM 3 generates masks from the text prompts and the masks are combined according to their confidence scores.</p>
           <table>
             <caption class="sr-only">Direct composition compared with MAD using three multimodal language models</caption>
             <thead><tr><th>Pipeline</th><th>Foreground IoU (%)&nbsp;&uarr;</th><th>Joint mIoU (%)&nbsp;&uarr;</th></tr></thead>
