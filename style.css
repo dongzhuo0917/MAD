@@ -114,8 +114,8 @@ h1 { font-size: 72px; }
 h1 span { white-space: nowrap; }
 .subtitle { font-size: 25px; line-height: 1.35; font-weight: 510; text-wrap: balance; margin-top: 6px; }
 .subtitle span { font-weight: 640; }
-.authors { justify-content: center; gap: 30px; margin: 24px auto 0; font-size: 18px; }
-.authors a { color: var(--link); font-weight: 500; }
+.authors { justify-content: center; gap: 30px; margin: 24px auto 0; font-size: 18px; font-weight: 500; }
+.authors a { color: var(--link); }
 .authors a:hover, footer a:hover { text-decoration: underline; }
 sup { font-size: .76em; line-height: 0; }
 .affiliation { color: var(--secondary); }
