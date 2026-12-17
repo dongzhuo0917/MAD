@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mask-Attribute Decoupling (MAD) detects salient and camouflaged objects in the same image without task-specific training. Research by Zhuo Dong, Chenxu Zhang, and Lei Zhang at Chongqing University.">
+  <meta name="citation_title" content="Mask First, Attribute Second: Training-free Joint Salient and Camouflaged Object Detection">
+  <meta name="citation_author" content="Zhuo Dong">
+  <meta name="citation_author" content="Chenxu Zhang">
+  <meta name="citation_author" content="Lei Zhang">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_arxiv_id" content="2612.19573">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.19573">
+  <meta property="og:title" content="Mask First, Attribute Second">
+  <meta property="og:description" content="Training-free Joint Salient and Camouflaged Object Detection">
+  <link rel="canonical" href="https://dongzhuo0917.github.io/MAD/">
+  <meta property="og:url" content="https://dongzhuo0917.github.io/MAD/">
+  <meta property="og:image" content="https://dongzhuo0917.github.io/MAD/assets/image-1.png">
+  <title>MAD | Mask First, Attribute Second</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" width="36" height="34" alt="">MAD</a>
+      <nav id="navigation" aria-label="Project">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <button id="menu" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="overview" class="intro wrap" aria-labelledby="title">
+      <h1 id="title">Mask First, <span>Attribute Second</span></h1>
+      <p class="subtitle">Training-free Joint <span class="sal">Salient</span> and <span class="cam">Camouflaged</span> Object Detection</p>
+      <div class="authors">
+        <a href="mailto:zhuodong@stu.cqu.edu.cn">Zhuo Dong</a>
+        <a href="mailto:zhangchenxu@cqu.edu.cn">Chenxu Zhang</a>
+        <a href="mailto:leizhang@cqu.edu.cn" aria-label="Lei Zhang, corresponding author" title="Corresponding author">Lei Zhang<sup>&dagger;</sup></a>
+      </div>
+      <p class="affiliation">Chongqing University</p>
+      <div class="resources">
+        <a href="https://arxiv.org/pdf/2612.19573" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Paper</a>
+        <a href="https://arxiv.org/abs/2612.19573" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>arXiv</a>
+        <a href="#citation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>BibTeX</a>
+      </div>
+
+      <figure class="showcase" aria-label="MAD predictions on seven USC12K scenes">
+        <div class="panes">
+          <figure>
+            <div class="scene"><img class="scene-input" src="assets/image-1.png" alt="A fish and a ray on a coral reef" width="504" height="378"></div>
+            <figcaption>Input image</figcaption>
+          </figure>
+          <figure>
+            <div class="scene binary">
+              <img class="scene-mask" src="assets/prediction-1.png" alt="Foreground regions selected by MAD" width="504" height="378">
+            </div>
+            <figcaption>Foreground mask</figcaption>
+          </figure>
+          <figure>
+            <div class="scene combined">
+              <img class="scene-input" src="assets/image-1.png" alt="" width="504" height="378">
+              <img class="scene-mask" src="assets/prediction-1.png" alt="MAD prediction. Salient objects in pink and camouflaged objects in green." width="504" height="378">
+            </div>
+            <figcaption>Joint prediction</figcaption>
+          </figure>
+        </div>
+        <div class="selector" role="group" aria-label="Select a scene">
+          <button class="round" id="prev" aria-label="Previous scene" title="Previous scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="thumbnails">
+            <button aria-label="A fish and a ray on a coral reef" title="A fish and a ray on a coral reef" aria-pressed="true"><img alt="" src="assets/image-1.png" width="504" height="378"></button>
+            <button aria-label="A small fish above a rocky seabed" title="A small fish above a rocky seabed" aria-pressed="false"><img alt="" src="assets/image-2.png" width="504" height="378"></button>
+            <button aria-label="A fish beside a reef in the sand" title="A fish beside a reef in the sand" aria-pressed="false"><img alt="" src="assets/image-3.png" width="504" height="378"></button>
+            <button aria-label="A hand and an insect among leaves" title="A hand and an insect among leaves" aria-pressed="false"><img alt="" src="assets/image-4.png" width="504" height="378"></button>
+            <button aria-label="A leaf butterfly next to fallen fruit" title="A leaf butterfly next to fallen fruit" aria-pressed="false"><img alt="" src="assets/image-5.png" width="504" height="378"></button>
+            <button aria-label="A spotted cat and porcupines in dry grass" title="A spotted cat and porcupines in dry grass" aria-pressed="false"><img alt="" src="assets/image-6.png" width="504" height="378"></button>
+            <button aria-label="An octopus and a fish on a reef" title="An octopus and a fish on a reef" aria-pressed="false"><img alt="" src="assets/image-7.png" width="504" height="378"></button>
+          </div>
+          <button class="round" id="next" aria-label="Next scene" title="Next scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <figcaption class="explanation">MAD detects <span class="sal"><i></i>salient</span> and <span class="cam"><i></i>camouflaged</span> objects in a single image. The foreground mask combines both predicted classes.</figcaption>
+        <div id="scene-status" class="sr-only" aria-live="polite"></div>
+      </figure>
+    </section>
+
+    <section id="method" class="section wrap" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p class="lead">A salient object stands out from its surroundings. A camouflaged object blends in. Both must first be distinguished from the background. <strong>Mask-Attribute Decoupling (MAD)</strong> separates foreground mask selection from attribute assignment, without requiring a predefined task or task-specific training.</p>
+      <div class="switch" role="group" aria-label="Method diagram">
+        <button aria-pressed="true" data-figure="2">Framework</button>
+        <button aria-pressed="false" data-figure="1">Task comparison</button>
+        <button aria-pressed="false" data-figure="3">Mask generation</button>
+      </div>
+      <figure class="diagram">
+        <button class="zoom" aria-label="Enlarge method diagram" title="Enlarge diagram">
+          <img id="diagram" src="assets/fig-2.png" alt="MAD framework showing mask selection and attribute assignment" loading="lazy">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
+        </button>
+        <figcaption id="diagram-caption">
+          <p><strong>Dual-Evidence Mask Selection (DEMS)</strong> evaluates candidate masks and refines their ranking using the reliability of prompt predictions on labeled references.</p>
+          <p><strong>Relation-Grounded Attribute Assignment (RGAA)</strong> compares each object and its local context with labeled references. A semantic prior from the multimodal language model complements this visual evidence.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="section wrap" aria-labelledby="results-title">
+      <h2 id="results-title">Results on USC12K</h2>
+      <figure class="comparison">
+        <button class="zoom" aria-label="Enlarge qualitative comparisons" title="Enlarge comparisons">
+          <img src="assets/fig-4.png" width="2260" height="970" alt="Seven scenes with ground truth and predictions from salient, camouflaged and joint detection methods. MAD is in the rightmost column." loading="lazy">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
+        </button>
+        <figcaption>In scenes containing both types of objects, <span class="sal">pink</span> denotes salient objects and <span class="cam">green</span> denotes camouflaged objects. GT denotes ground truth.</figcaption>
+      </figure>
+      <div class="switch" role="group" aria-label="Quantitative comparison">
+        <button aria-pressed="true" aria-controls="segmentation">Training-free methods</button>
+        <button aria-pressed="false" aria-controls="direct">Direct composition</button>
+      </div>
+      <div class="results-body">
+        <div id="segmentation">
+          <p>We evaluate all methods on the USC12K test set. Coexistence IoU covers images with both salient and camouflaged objects. RAG-SEG uses USC12K training references.</p>
+          <table>
+            <caption class="sr-only">Training-free segmentation on USC12K, IoU in percent</caption>
+            <thead><tr><th>Method</th><th>Overall IoU (%)&nbsp;&uarr;</th><th>Coexistence IoU (%)&nbsp;&uarr;</th></tr></thead>
+            <tbody>
+              <tr class="group"><th colspan="3" scope="rowgroup">All-target foreground</th></tr>
+              <tr><th scope="row">RAG-SEG</th><td>73.09</td><td><strong>71.42</strong></td></tr>
+              <tr class="ours"><th scope="row">MAD</th><td><strong>75.74</strong></td><td>67.44</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th colspan="3" scope="rowgroup">Camouflaged objects</th></tr>
+              <tr><th scope="row">EASE</th><td>29.71</td><td>25.01</td></tr>
+              <tr><th scope="row">RA-COD</th><td>34.17</td><td>28.08</td></tr>
+              <tr><th scope="row">RDVP-MSD</th><td>22.63</td><td>19.10</td></tr>
+              <tr><th scope="row">DSS</th><td>16.46</td><td>15.99</td></tr>
+              <tr class="ours"><th scope="row">MAD</th><td><strong>64.22</strong></td><td><strong>53.99</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="direct" hidden>
+          <p>Direct composition uses the text descriptions and attributes predicted by each multimodal language model, then combines the corresponding SAM 3 masks by confidence.</p>
+          <table>
+            <caption class="sr-only">Direct composition compared with MAD using three multimodal language models</caption>
+            <thead><tr><th>Pipeline</th><th>Foreground IoU (%)&nbsp;&uarr;</th><th>Joint mIoU (%)&nbsp;&uarr;</th></tr></thead>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">Qwen3-VL</th></tr>
+              <tr><th scope="row">Direct</th><td>44.89</td><td>52.87</td></tr>
+              <tr class="ours"><th scope="row">MAD</th><td><strong>75.74</strong></td><td><strong>75.50</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">LLaVA</th></tr>
+              <tr><th scope="row">Direct</th><td>31.75</td><td>42.69</td></tr>
+              <tr class="ours"><th scope="row">MAD</th><td><strong>74.17</strong></td><td><strong>70.81</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">InternVL</th></tr>
+              <tr><th scope="row">Direct</th><td>43.62</td><td>50.76</td></tr>
+              <tr class="ours"><th scope="row">MAD</th><td><strong>73.19</strong></td><td><strong>73.90</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section wrap" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="citation-box">
+        <button type="button" id="copy" aria-label="Copy BibTeX" title="Copy BibTeX"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+        <span id="notice" role="status"></span>
+        <pre id="bib">@misc{dong2026maskfirst,
+  title = {Mask First, Attribute Second: Training-free Joint Salient and Camouflaged Object Detection},
+  author = {Zhuo Dong and Chenxu Zhang and Lei Zhang},
+  year = {2026},
+  eprint = {2612.19573},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.19573}
+}</pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Chongqing University</span><a href="https://arxiv.org/abs/2612.19573">arXiv:2612.19573</a></footer>
+  <dialog id="lightbox" aria-label="Enlarged research figure">
+    <div class="light-controls">
+      <button id="reduce" title="Zoom out" aria-label="Zoom out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
+      <button id="enlarge" title="Zoom in" aria-label="Zoom in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
+      <button id="close" title="Close" aria-label="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="magnifier"><img alt=""></div>
+  </dialog>
+</body>
+</html>
