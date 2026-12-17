@@ -66,12 +66,12 @@ const caption = $("#diagram-caption");
 const diagrams = {
   1: {
     alt: "Task-conditioned segmentation compared with MAD",
-    text: "<p>Task-conditioned methods require a choice between salient and camouflaged object detection before segmentation. MAD identifies foreground objects of both types in one image and assigns each object an attribute.</p>"
+    text: "<p><strong>(a)</strong> Task-conditioned segmentation produces attribute-specific masks under a predefined SOD or COD task. The two masks illustrate outputs obtained under different task conditions.</p><p><strong>(b)</strong> MAD first obtains task-agnostic foreground masks and then assigns salient or camouflaged attributes using image context and labeled references.</p>"
   },
   2: {alt: diagram.alt, text: caption.innerHTML},
   3: {
-    alt: "Mask candidates generated from text, boxes, and reference-guided points",
-    text: "<p>SAM 3 generates candidate masks from text and bounding boxes. A spatial response map derived from reference features supplies additional boxes and points. White plus signs mark positive points and black minus signs mark negative points.</p>"
+    alt: "Reference bank construction and relation-guided prompting",
+    text: "<p><strong>(a) Reference bank construction.</strong> The constructed reference bank contains rich features derived from the object, local context, and background.</p><p><strong>(b) Relation-guided prompting.</strong> A local window slides across the feature map to match the center feature, surrounding context, and their relationship against the bank. The matching scores form a spatial response map, which is used to generate box prompts and point prompts for SAM 3.</p>"
   }
 };
 

@@ -117,9 +117,11 @@ h1 span { white-space: nowrap; }
 .authors { justify-content: center; gap: 30px; margin: 24px auto 0; font-size: 18px; font-weight: 500; }
 .authors a { color: var(--link); }
 .authors a:hover, footer a:hover { text-decoration: underline; }
-sup { font-size: .76em; line-height: 0; }
+sup { font-size: .7em; line-height: 0; color: var(--ink); }
+.authors sup { margin-left: 2px; }
 .authors sup .icon { width: 1em; height: 1em; margin-left: 2px; }
 .affiliation { color: var(--secondary); }
+.affiliation sup { margin-right: 2px; }
 .correspondence {
   display: flex;
   align-items: center;

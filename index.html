@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mask-Attribute Decoupling (MAD) detects salient and camouflaged objects in the same image without task-specific training. Research by Zhuo Dong, Chenxu Zhang, and Lei Zhang at Chongqing University.">
+  <meta name="description" content="MAD decouples JSCOD into task-agnostic foreground segmentation and context-guided attribute recognition, allowing both types of objects to be processed without a predefined task.">
   <meta name="citation_title" content="Mask First, Attribute Second: Training-free Joint Salient and Camouflaged Object Detection">
   <meta name="citation_author" content="Zhuo Dong">
   <meta name="citation_author" content="Chenxu Zhang">
@@ -27,6 +27,7 @@
       <a class="brand" href="#overview"><img src="assets/mark.svg" width="36" height="34" alt="">MAD</a>
       <nav id="navigation" aria-label="Project">
         <a href="#overview" aria-current="location">Overview</a>
+        <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#citation">Citation</a>
@@ -39,11 +40,11 @@
       <h1 id="title">Mask First, <span>Attribute Second</span></h1>
       <p class="subtitle">Training-free Joint <span class="sal">Salient</span> and <span class="cam">Camouflaged</span> Object Detection</p>
       <div class="authors">
-        <span>Zhuo Dong</span>
-        <a href="https://scholar.google.com/citations?user=z0vvrqcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Chenxu Zhang</a>
-        <a href="https://www.leizhang.tk/" target="_blank" rel="noopener" aria-label="Lei Zhang, corresponding author" title="Corresponding author">Lei Zhang<sup><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></sup></a>
+        <span>Zhuo Dong<sup>1</sup></span>
+        <a href="https://scholar.google.com/citations?user=z0vvrqcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Chenxu Zhang<sup>1</sup></a>
+        <a href="https://www.leizhang.tk/" target="_blank" rel="noopener" aria-label="Lei Zhang, corresponding author" title="Corresponding author">Lei Zhang<sup>1,<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></sup></a>
       </div>
-      <p class="affiliation">Chongqing University</p>
+      <p class="affiliation"><sup>1</sup>Chongqing University</p>
       <p class="correspondence"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Corresponding author</p>
       <div class="resources">
         <a href="https://arxiv.org/abs/2612.19573" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>arXiv</a>
@@ -84,18 +85,28 @@
           </div>
           <button class="round" id="next" aria-label="Next scene" title="Next scene"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
-        <figcaption class="explanation">MAD detects <span class="sal"><i></i>salient</span> and <span class="cam"><i></i>camouflaged</span> objects in a single image. The foreground mask combines both predicted classes.</figcaption>
+        <figcaption class="explanation"><span class="sal"><i></i>Pink</span> and <span class="cam"><i></i>green</span> masks denote salient and camouflaged objects.</figcaption>
         <div id="scene-status" class="sr-only" aria-live="polite"></div>
       </figure>
     </section>
 
+    <section id="abstract" class="section wrap" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="lead">
+        Joint salient and camouflaged object detection (JSCOD) aims to identify objects with distinct visual attributes using a unified model. However, existing methods typically rely on extensive annotations and require a predefined task during inference to activate task-specific predictions. In this paper, we propose Mask-Attribute Decoupling (MAD), a training-free framework to decouple the JSCOD task into task-agnostic foreground segmentation and context-guided attribute recognition.
+        First, we propose Dual-Evidence Mask Selection (DEMS), which collects diverse mask candidates from multi-modal foundation models with multiple prompts, and then selects the optimal foreground mask based on complementary evidence. A multi-cue scoring module is designed to evaluate mask quality based on comprehensive scoring, while a reliability-guided re-ranking module is proposed to evaluate mask reliability based on external statistical priors.
+        Second, we propose Relation-Grounded Attribute Assignment (RGAA), which constructs a reference bank to capture relation between object and context, and then assigns attributes to each foreground instance through reference matching.
+        Extensive experiments demonstrate that the proposed training-free method effectively detects salient and camouflaged objects without a predefined task, achieving competitive performance compared to training-based methods.
+      </p>
+    </section>
+
     <section id="method" class="section wrap" aria-labelledby="method-title">
       <h2 id="method-title">Method</h2>
-      <p class="lead">A salient object stands out from its surroundings. A camouflaged object blends in. Both must first be distinguished from the background. <strong>Mask-Attribute Decoupling (MAD)</strong> separates foreground mask selection from attribute assignment, without requiring a predefined task or task-specific training.</p>
+      <p class="lead"><strong>Mask-Attribute Decoupling (MAD)</strong> decouples foreground mask selection and attribute assignment for JSCOD. Given an input image, MAD assigns each pixel a salient, camouflaged, or background label. MAD uses a pretrained multimodal large language model (MLLM), SAM 3, and DINOv2.</p>
       <div class="switch" role="group" aria-label="Method diagram">
-        <button aria-pressed="true" data-figure="2">Framework</button>
+        <button aria-pressed="true" data-figure="2">Framework overview</button>
         <button aria-pressed="false" data-figure="1">Task comparison</button>
-        <button aria-pressed="false" data-figure="3">Mask generation</button>
+        <button aria-pressed="false" data-figure="3">Relation-guided prompting</button>
       </div>
       <figure class="diagram">
         <button class="zoom" aria-label="Enlarge method diagram" title="Enlarge diagram">
@@ -103,8 +114,8 @@
           <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
         </button>
         <figcaption id="diagram-caption">
-          <p><strong>Dual-Evidence Mask Selection (DEMS)</strong> evaluates candidate masks and refines their ranking using the reliability of prompt predictions on labeled references.</p>
-          <p><strong>Relation-Grounded Attribute Assignment (RGAA)</strong> compares each object and its local context with labeled references. A semantic prior from the multimodal language model complements this visual evidence.</p>
+          <p><strong>Dual-Evidence Mask Selection (DEMS)</strong> combines multi-cue scoring with reliability-guided re-ranking to select foreground masks.</p>
+          <p><strong>Relation-Grounded Attribute Assignment (RGAA)</strong> then assigns each selected instance a salient or camouflaged attribute by matching object, local-context, and relationship features against a labeled reference bank.</p>
         </figcaption>
       </figure>
     </section>
@@ -116,7 +127,7 @@
           <img src="assets/fig-4.png" width="2260" height="970" alt="Seven scenes with ground truth and predictions from salient, camouflaged and joint detection methods. MAD is in the rightmost column." loading="lazy">
           <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
         </button>
-        <figcaption>In scenes containing both types of objects, <span class="sal">pink</span> denotes salient objects and <span class="cam">green</span> denotes camouflaged objects. GT denotes ground truth.</figcaption>
+        <figcaption><strong>Qualitative comparisons in coexistence scenes.</strong> SOD and COD columns show salient and camouflaged predictions; JSCOD columns show joint outputs. Header colors distinguish these groups. <span class="sal">Pink</span> and <span class="cam">green</span> masks denote salient and camouflaged objects.</figcaption>
       </figure>
       <div class="switch" role="group" aria-label="Quantitative comparison">
         <button aria-pressed="true" aria-controls="segmentation">Training-free methods</button>
@@ -124,17 +135,17 @@
       </div>
       <div class="results-body">
         <div id="segmentation">
-          <p>We evaluate all methods on the USC12K test set. Coexistence IoU covers images with both salient and camouflaged objects. RAG-SEG uses USC12K training references.</p>
+          <p>Quantitative comparison with training-free methods on the USC12K test set. The upper part reports foreground IoU for salient and camouflaged objects combined, while the lower part reports camouflaged-object IoU. In our evaluation, RAG-SEG uses USC12K training references.</p>
           <table>
             <caption class="sr-only">Training-free segmentation on USC12K, IoU in percent</caption>
-            <thead><tr><th>Method</th><th>Overall IoU (%)&nbsp;&uarr;</th><th>Coexistence IoU (%)&nbsp;&uarr;</th></tr></thead>
+            <thead><tr><th>Method</th><th>Overall (%)&nbsp;&uarr;</th><th>Coexistence scenes (%)&nbsp;&uarr;</th></tr></thead>
             <tbody>
-              <tr class="group"><th colspan="3" scope="rowgroup">All-target foreground</th></tr>
+              <tr class="group"><th colspan="3" scope="rowgroup">All-target foreground IoU</th></tr>
               <tr><th scope="row">RAG-SEG</th><td>73.09</td><td><strong>71.42</strong></td></tr>
               <tr class="ours"><th scope="row">MAD</th><td><strong>75.74</strong></td><td>67.44</td></tr>
             </tbody>
             <tbody>
-              <tr class="group"><th colspan="3" scope="rowgroup">Camouflaged objects</th></tr>
+              <tr class="group"><th colspan="3" scope="rowgroup">Camouflaged-object IoU</th></tr>
               <tr><th scope="row">EASE</th><td>29.71</td><td>25.01</td></tr>
               <tr><th scope="row">RA-COD</th><td>34.17</td><td>28.08</td></tr>
               <tr><th scope="row">RDVP-MSD</th><td>22.63</td><td>19.10</td></tr>
@@ -144,7 +155,7 @@
           </table>
         </div>
         <div id="direct" hidden>
-          <p>Direct composition uses the text descriptions and attributes predicted by each multimodal language model, then combines the corresponding SAM 3 masks by confidence.</p>
+          <p>For the direct baseline, each MLLM predicts object descriptions and attributes. SAM 3 generates masks from the text prompts and the masks are combined according to their confidence scores.</p>
           <table>
             <caption class="sr-only">Direct composition compared with MAD using three multimodal language models</caption>
             <thead><tr><th>Pipeline</th><th>Foreground IoU (%)&nbsp;&uarr;</th><th>Joint mIoU (%)&nbsp;&uarr;</th></tr></thead>
