@@ -118,8 +118,20 @@ h1 span { white-space: nowrap; }
 .authors a { color: var(--link); }
 .authors a:hover, footer a:hover { text-decoration: underline; }
 sup { font-size: .76em; line-height: 0; }
+.authors sup .icon { width: 1em; height: 1em; margin-left: 2px; }
 .affiliation { color: var(--secondary); }
-.resources { justify-content: center; gap: 10px; margin: 23px auto 0; }
+.correspondence {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-style: italic;
+}
+.correspondence .icon { width: 1em; height: 1em; }
+.resources { justify-content: center; gap: 10px; margin: 18px auto 0; }
 .resources a {
   display: inline-flex;
   gap: 8px;
